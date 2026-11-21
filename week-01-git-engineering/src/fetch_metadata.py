@@ -64,7 +64,7 @@ def main():
     data = collect_environment_metadata()
 
     # Validation guard for recruit details
-    if "XXXX" in data["student"]["usn"] or data["student"]["name"] == "Your Full Name":
+    if "XXXX" in data["student"]["usn"] or not data["student"]["name"]:
         print("\n⚠️ WARNING: Please update STUDENT_USN and STUDENT_NAME in src/fetch_metadata.py!")
     else:
         print(f"\n[OK] Registered to: {data['student']['name']} ({data['student']['usn']})")

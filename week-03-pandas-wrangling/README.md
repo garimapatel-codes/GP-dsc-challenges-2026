@@ -1,7 +1,7 @@
 # 🐼 Week 3 Sprint Challenge: Production Data Wrangling with Pandas at Scale
 > **Track**: Credit Track (2nd Year) & Growth Track (1st Year)  
-> **Sprint Period**: Monday, November 30, 2026 – Sunday, December 6, 2026  
-> **Deadline**: Sunday, December 6, 2026 @ 11:59 PM IST  
+> **Sprint Period**: Monday, November 30, 2026 – Monday, December 14, 2026  
+> **Deadline**: Monday, December 14, 2026 @ 11:59 PM IST  
 > **Submission Platform**: [DSC Nexus](https://dsc-nexus-app-production.up.railway.app) (`/modules` → Week 3)
 
 ---

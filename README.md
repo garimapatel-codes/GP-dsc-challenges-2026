@@ -9,8 +9,12 @@ This single repository is your **Data Science Portfolio** for the entire semeste
 
 ```
 dsc-challenges-2026/
-├── week-01-git-engineering/        ← Sprint 1: Git/GitHub Engineering & Core Python Fundamentals
-└── (Upcoming weekly sprints are unlocked every Monday at 5:00 PM during lab sync)
+├── week-01-git-engineering/          ← Sprint 1: Git/GitHub Engineering & Core Python Fundamentals
+├── week-02-numpy-vectorization/      ← Sprint 2: High-Performance Vectorized Computing with NumPy
+├── week-03-pandas-wrangling/         ← Sprint 3: Production Data Wrangling with Pandas at Scale
+├── week-04-exam-buffer-office-hours/ ← Sprint 4: Minor-2 Academic Pause & Pod Office Hours (Buffer)
+├── week-05-exploratory-data-analysis/← Sprint 5: Analytical Storytelling & Advanced Exploratory Data Analysis
+└── week-06-enterprise-sql-pipelines/ ← Sprint 6: Enterprise SQL Pipelines & Odd Sem Final Showcase
 ```
 
 ---

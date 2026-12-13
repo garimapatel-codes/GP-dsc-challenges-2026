@@ -21,7 +21,7 @@ import numpy as np
 # ==============================================================================
 # RECRUIT IDENTIFIER
 # ==============================================================================
-STUDENT_USN = "01FEXXXXXXXX"  # e.g., "01FE25BCS122"
+STUDENT_USN = "01FE25BCS085"  # e.g., "01FE25BCS122"
 
 
 def optimize_memory(df: pd.DataFrame) -> Tuple[pd.DataFrame, float]:
@@ -41,7 +41,17 @@ def optimize_memory(df: pd.DataFrame) -> Tuple[pd.DataFrame, float]:
         Tuple[pd.DataFrame, float]: (optimized_dataframe, percentage_memory_reduction)
     """
     # TODO: Calculate initial memory, apply astype downcasting, calculate reduction percentage
-    raise NotImplementedError("Task 1: Implement optimize_memory")
+    before = df.memory_usage(deep=True).sum()
+    out = df.copy()
+
+    out[["temperature", "voltage"]] = out[["temperature", "voltage"]].astype("float32")
+    out["error_code"] = out["error_code"].astype("int16")
+    out[["status", "operating_mode"]] = out[["status", "operating_mode"]].astype("category")
+
+    after = out.memory_usage(deep=True).sum()
+    reduction = (before - after) / before * 100
+    return out, round(reduction, 2)
+    # raise NotImplementedError("Task 1: Implement optimize_memory")
 
 
 def clean_and_impute(df: pd.DataFrame) -> pd.DataFrame:
@@ -61,7 +71,29 @@ def clean_and_impute(df: pd.DataFrame) -> pd.DataFrame:
         pd.DataFrame: Cleaned DataFrame with 0 missing values and no duplicates.
     """
     # TODO: Implement cleaning and groupby imputation
-    raise NotImplementedError("Task 2: Implement clean_and_impute")
+    #raise NotImplementedError("Task 2: Implement clean_and_impute")
+    df = df.copy()
+
+    df["timestamp"] = pd.to_datetime(df["timestamp"], format="mixed")
+    # normalize BEFORE dropping duplicates so "online" and "ONLINE" rows collapse
+    df["status"] = df["status"].astype(str).str.strip().str.upper()
+    df = df.drop_duplicates().reset_index(drop=True)
+
+    # temperature: ffill per device in time order, then overall median for leading NaNs
+    overall_median = df["temperature"].median()
+    filled = (
+        df.sort_values("timestamp")
+          .groupby("device_id")["temperature"]
+          .ffill()
+    )
+    df["temperature"] = filled.fillna(overall_median)  # aligns back on index
+
+    # voltage: per-device median (fallback to global median if a device is all-NaN)
+    dev_med = df.groupby("device_id")["voltage"].transform("median")
+    df["voltage"] = df["voltage"].fillna(dev_med).fillna(df["voltage"].median())
+
+    assert df.isna().sum().sum() == 0, df.isna().sum()
+    return df
 
 
 def build_device_pivot(df: pd.DataFrame) -> pd.DataFrame:
@@ -80,4 +112,12 @@ def build_device_pivot(df: pd.DataFrame) -> pd.DataFrame:
         pd.DataFrame: Pivot table DataFrame
     """
     # TODO: Implement pd.pivot_table with mean aggregation
-    raise NotImplementedError("Task 3: Implement build_device_pivot")
+    # raise NotImplementedError("Task 3: Implement build_device_pivot")
+    return pd.pivot_table(
+        df,
+        index="operating_mode",
+        columns="status",
+        values="temperature",
+        aggfunc="mean",
+        fill_value=0.0
+    ).round(2)
